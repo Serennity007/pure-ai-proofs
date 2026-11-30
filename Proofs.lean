@@ -1,5 +1,10 @@
 import Proofs.Basic
-import Proofs.Cantor
+import Proofs.Congruence
+import Proofs.ListExtra
+import Proofs.Fermat
 import Proofs.Irrational
-import Proofs.FTA
 import Proofs.Euclid
+import Proofs.FTA
+import Proofs.Cantor
+import Proofs.PrimesOneMod4
+import Proofs.PrimesOneMod3

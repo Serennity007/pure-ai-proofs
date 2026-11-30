@@ -1,19 +1,24 @@
 
 # Lean4 math formalization - verification log
-time: 2026-11-30 20:59:54
+time: 2026-11-30 23:30:28
 
 ## 1. lake build
-Build completed successfully (14 jobs).
+Build completed successfully (24 jobs).
 build exit = 0
 
 ## 2. source files and line counts
   Basic.lean: 311 lines
   Cantor.lean: 39 lines
+  Congruence.lean: 129 lines
   Euclid.lean: 157 lines
+  Fermat.lean: 185 lines
   FTA.lean: 184 lines
   Irrational.lean: 83 lines
-  total: 774 lines
-  theorem/def/inductive declarations: 45
+  ListExtra.lean: 147 lines
+  PrimesOneMod3.lean: 265 lines
+  PrimesOneMod4.lean: 207 lines
+  total: 1707 lines
+  theorem/def/inductive declarations: 83
 
 ## 3. forbidden keyword scan (sorry / admit / native_decide / bare axiom)
   OK: no sorry / admit / native_decide / new axiom found
@@ -44,6 +49,17 @@ build exit = 0
 'Proofs.prime_factorization_unique_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Proofs.infinitely_many_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Proofs.infinitely_many_primes_three_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proofs.modEq_of_dvd' depends on axioms: [propext]
+'Proofs.dvd_of_modEq' depends on axioms: [propext, Quot.sound]
+'Proofs.modEq_sub' depends on axioms: [propext, Quot.sound]
+'Proofs.perm_prod_eq' depends on axioms: [propext]
+'Proofs.perm_of_nodup' depends on axioms: [propext, Quot.sound]
+'Proofs.prod_map_mul' depends on axioms: [propext]
+'Proofs.prime_not_dvd_prod_range_succ' depends on axioms: [propext, Quot.sound]
+'Proofs.pow_pred_modEq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proofs.prime_dvd_pow_sub_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proofs.infinitely_many_primes_one_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Proofs.infinitely_many_primes_one_mod_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 axioms exit = 0
 
 ## 5. independent kernel replay (leanchecker)

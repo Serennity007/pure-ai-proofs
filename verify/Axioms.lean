@@ -3,6 +3,11 @@ import Proofs.Cantor
 import Proofs.Irrational
 import Proofs.FTA
 import Proofs.Euclid
+import Proofs.Congruence
+import Proofs.ListExtra
+import Proofs.Fermat
+import Proofs.PrimesOneMod4
+import Proofs.PrimesOneMod3
 
 open Proofs
 
@@ -37,3 +42,20 @@ open Proofs
 -- Euclid.lean
 #print axioms Proofs.infinitely_many_primes
 #print axioms Proofs.infinitely_many_primes_three_mod_four
+
+-- Congruence.lean
+#print axioms Proofs.modEq_of_dvd
+#print axioms Proofs.dvd_of_modEq
+#print axioms Proofs.modEq_sub
+-- ListExtra.lean
+#print axioms Proofs.perm_prod_eq
+#print axioms Proofs.perm_of_nodup
+#print axioms Proofs.prod_map_mul
+-- Fermat.lean
+#print axioms Proofs.prime_not_dvd_prod_range_succ
+#print axioms Proofs.pow_pred_modEq_one
+#print axioms Proofs.prime_dvd_pow_sub_self
+
+-- PrimesOneMod4.lean / PrimesOneMod3.lean
+#print axioms Proofs.infinitely_many_primes_one_mod_four
+#print axioms Proofs.infinitely_many_primes_one_mod_three

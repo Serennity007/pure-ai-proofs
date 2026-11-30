@@ -4,6 +4,11 @@ import Proofs.Cantor
 import Proofs.Irrational
 import Proofs.FTA
 import Proofs.Euclid
+import Proofs.Congruence
+import Proofs.ListExtra
+import Proofs.Fermat
+import Proofs.PrimesOneMod4
+import Proofs.PrimesOneMod3
 
 open Lean
 
@@ -60,7 +65,39 @@ def roots : List Name := [
   ``Proofs.prime_factorization_unique_counts,
   -- Euclid.lean
   ``Proofs.infinitely_many_primes,
-  ``Proofs.infinitely_many_primes_three_mod_four
+  ``Proofs.infinitely_many_primes_three_mod_four,
+  -- Congruence.lean
+  ``Proofs.ModEq,
+  ``Proofs.modEq_refl,
+  ``Proofs.modEq_symm,
+  ``Proofs.modEq_trans,
+  ``Proofs.modEq_mod,
+  ``Proofs.modEq_zero_iff_dvd,
+  ``Proofs.modEq_of_dvd,
+  ``Proofs.dvd_of_modEq,
+  ``Proofs.modEq_add,
+  ``Proofs.modEq_mul,
+  ``Proofs.modEq_pow,
+  ``Proofs.modEq_prod_map,
+  ``Proofs.modEq_lt,
+  ``Proofs.modEq_cancel_add_right,
+  ``Proofs.modEq_sub,
+  -- ListExtra.lean
+  ``Proofs.perm_prod_eq,
+  ``Proofs.nodup_map,
+  ``Proofs.perm_of_nodup,
+  ``Proofs.prod_map_mul,
+  ``Proofs.nodup_map_succ_range,
+  ``Proofs.mem_map_succ_range,
+  ``Proofs.length_map_succ_range,
+  -- Fermat.lean
+  ``Proofs.prime_dvd_prod_imp_dvd_mem,
+  ``Proofs.prime_not_dvd_prod_range_succ,
+  ``Proofs.pow_pred_modEq_one,
+  ``Proofs.prime_dvd_pow_sub_self,
+  -- PrimesOneMod4.lean / PrimesOneMod3.lean
+  ``Proofs.infinitely_many_primes_one_mod_four,
+  ``Proofs.infinitely_many_primes_one_mod_three
 ]
 
 def isRoot (n : Name) : Bool := roots.contains n

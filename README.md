@@ -42,6 +42,7 @@ pure-ai-proofs/
 ├── verify/Axioms.lean           # 36 个主定理的 #print axioms
 ├── artifacts/                   # lemma DAG（json/mmd/dot/png）+ verify.log
 ├── REPORT-zh.md                 # 中文详细报告
+├── TEXTBOOK-zh.md               # 教材式讲义（从 Euclid 到 Fermat 小定理）
 └── AGENT-BRIEF.md               # 并行 agent 协作规范
 ```
 
@@ -73,6 +74,11 @@ python tools/render_dag.py artifacts/lemma_dag.json artifacts/lemma_dag.png "lem
 **64 节点、133 条边、7 层**。产物在 `artifacts/` 下（json / mmd / dot / png）。
 
 ![lemma DAG](artifacts/lemma_dag.png)
+
+## 教材式讲义
+
+`TEXTBOOK-zh.md` 是一份配套的**可机器验证的初等数论讲义**：7 章正文、完整证明、Lean 对照与习题，
+所有定理都对应仓库中已通过内核检查的形式化证明。
 
 ## 说明
 

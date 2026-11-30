@@ -1,0 +1,48 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan + Lean toolchain
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Toolchain info
+        run: |
+          cat lean-toolchain
+          lake --version
+          lean --version
+
+      - name: Build all modules
+        run: lake build
+
+      - name: Reject sorry / admit / native_decide / new axiom
+        run: |
+          if grep -rnE '\b(sorry|admit)\b|native_decide|^[[:space:]]*axiom ' \
+              Proofs/ tools/Dag.lean Proofs.lean; then
+            echo "::error::forbidden keyword found in Lean sources"
+            exit 1
+          fi
+          echo "OK: no sorry / admit / native_decide / new axiom"
+
+      - name: Axiom audit (#print axioms on all main theorems)
+        run: lake env lean verify/Axioms.lean
+
+      - name: Independent kernel replay (leanchecker)
+        run: |
+          export LEAN_PATH="$PWD/.lake/build/lib/lean"
+          if command -v leanchecker >/dev/null 2>&1; then
+            leanchecker Proofs
+          else
+            echo "leanchecker not shipped with this toolchain; skipped"
+          fi

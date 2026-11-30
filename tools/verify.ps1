@@ -7,6 +7,7 @@ $env:PATH = "$bin;" + $env:PATH
 Set-Location $root
 New-Item -ItemType Directory -Force -Path (Join-Path $root 'artifacts') | Out-Null
 $log = Join-Path $root 'artifacts/verify.log'
+Set-Content -Path $log -Value "" -Encoding utf8
 function Log($s) { $s | Out-File -FilePath $log -Append -Encoding utf8; Write-Output $s }
 
 Log "# Lean4 math formalization - verification log"

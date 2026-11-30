@@ -2,6 +2,8 @@
 
 > GitHub 仓库：<https://github.com/Serennity007/pure-ai-proofs>
 >
+> GitHub Actions CI（verify workflow）：已通过（2026-11-30，首轮 21 秒；clean-runner 上重新安装工具链并复验 build / 无 sorry / axioms / leanchecker）
+>
 > 本报告对应目录：`lean4-math-proofs/`
 > 完成时间：2026-11-30 20:30–20:56（Asia/Shanghai）
 > 工具链：Lean 4.36.0（Windows x64），**不依赖 Mathlib**，无第三方依赖

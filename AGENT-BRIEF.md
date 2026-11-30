@@ -1,8 +1,8 @@
 # AGENT BRIEF — Lean4 数学形式化项目
 
 ## 路径
-- 项目根目录: C:\\Users\\ztl\\AppData\\Local\\Temp\\DeepSeek-Harness-Check\\lean4-math-proofs
-- Lean 工具链 bin: C:\\Users\\ztl\\AppData\\Local\\Temp\\DeepSeek-Harness-Check\\lean4-math-proofs\\toolchain\\lean-4.36.0-windows\\bin
+- 项目根目录: <项目根>（即本仓库根目录）
+- Lean 工具链 bin: <项目根>\\toolchain\\lean-4.36.0-windows\\bin
 - 已有基础文件: Proofs/Basic.lean（已编译通过，不要修改）
 
 ## 编译命令（每个 agent 用这个，不要用 lake build，避免与并行 agent 冲突）
